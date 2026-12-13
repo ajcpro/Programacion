@@ -10,10 +10,10 @@ css: ["../estilos/estilo.css"]
 <li>Indica qué diferencia existe entre corrección y robustez. Utiliza como ejemplo una aplicación que permita gestionar cuentas bancarias y explica qué situaciones podrían poner en peligro cada una de estas características.</li>
 <li>Clasifica los siguientes errores según sean de sintaxis, lógicos o en tiempo de ejecución. Justifica cada respuesta:
 <ol type="a">
-<li><span class="codigo-java">int resultado = 10 / 0;</span></li>
-<li><span class="codigo-java">double area = base + altura;</span></li>
-<li><span class="codigo-java">int edad = 20</span></li>
-<li><span class="codigo-java">String nombre = null; System.out.println(nombre.length());</span></li>
+<li><span class="codigo">int resultado = 10 / 0;</span></li>
+<li><span class="codigo">double area = base + altura;</span></li>
+<li><span class="codigo">int edad = 20</span></li>
+<li><span class="codigo">String nombre = null; System.out.println(nombre.length());</span></li>
 </ol>
 </li> <li>Explica qué se entiende por programación defensiva y cuáles son sus objetivos. ¿Por qué debemos comprobar los argumentos que reciben los métodos y los constructores? ¿Qué relación tiene esta práctica con la conservación de un estado válido en los objetos?</li> <li>Una clase `Rectangulo` representa rectángulos cuyas dimensiones deben ser estrictamente positivas. Indica qué comprobaciones deberían realizarse en su constructor y en los métodos que modifican la base y la altura. Explica qué podría suceder si únicamente se comprobasen los valores durante la creación del objeto.</li> <li>Considera el siguiente método:
 <pre class="codigo-java">

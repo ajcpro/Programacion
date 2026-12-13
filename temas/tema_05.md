@@ -52,6 +52,7 @@ css: ["../estilos/estilo.css"]
 </ul>
 </li>
 </ul>
+<a href="#pie">Navegación</a>
 </div>
 </nav>
 
@@ -870,7 +871,7 @@ En definitiva, la traza de la pila constituye una herramienta fundamental para c
 <footer class="pie" id="pie">
 <div class="navegacion-principal">
 <a href="tema_04.html" class="anterior">Anterior</a> | 
-<a href="../index.html" class="inicio">Inicio</a> | 
+<a href="../index.html" class="inicio">Inicio</a> 
 <!--a href="tema_06.html" class="siguiente">Siguiente</a-->
 </div>
   
