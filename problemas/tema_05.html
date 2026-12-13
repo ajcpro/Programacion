@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Problemas Tema 05: Programación segura</title>
+    <link rel="stylesheet" href="../estilos/estilo.css">
+    <link rel="stylesheet" href="../estilos/tema_05.css">
+  </head>
+<body>
+  <h1 id="problemas-tema-05">Problemas: Tema 05</h1>
+  <p>En todos los problemas se deberá analizar el enunciado, identificar
+  las condiciones que deben cumplirse y diseñar una solución que
+  controle las situaciones anómalas. Cuando se solicite implementar una
+  clase, se deberán separar sus atributos y operaciones de la clase
+  conductora que permita probar su funcionamiento.</p>
+  <p>Las validaciones deberán realizarse antes de modificar el estado de
+  un objeto. Cuando una operación no pueda completarse, se utilizarán
+  las excepciones de ejecución adecuadas y se proporcionarán mensajes
+  descriptivos. También se utilizarán aserciones cuando se quiera
+  comprobar una propiedad interna que debería cumplirse siempre durante
+  la ejecución.</p>
+  <p>Las pruebas deberán incluir tanto operaciones correctas como
+  situaciones que provoquen errores. En los problemas que utilicen
+  <code>assert</code>, se comprobará el comportamiento del programa con
+  las aserciones habilitadas mediante la opción <code>-ea</code> de la
+  JVM.</p>
+  <h2 id="problemas-del-tema-5">Problemas del tema 5</h2>
+  <p><strong>1. Rectángulos válidos</strong></p>
+  <p>Diseña e implementa una clase <code>Rectangulo</code> que
+  represente un rectángulo mediante dos atributos privados: base y
+  altura. Ambas dimensiones deberán ser estrictamente positivas.</p>
+  <p>La clase dispondrá de un constructor que reciba las dimensiones
+  iniciales y de métodos transformadores para modificar cada una de
+  ellas. También ofrecerá métodos observadores para consultar las
+  dimensiones y calcular la superficie y el perímetro.</p>
+  <p>Aplica programación defensiva para garantizar que ningún objeto
+  pueda crearse ni modificarse con una base o una altura no válidas.
+  Cuando se reciba un valor incorrecto, se deberá lanzar una
+  <code>IllegalArgumentException</code> con un mensaje que indique qué
+  dimensión ha provocado el problema. Las comprobaciones deberán
+  realizarse antes de modificar los atributos.</p>
+  <p>Implementa una clase conductora que cree varios rectángulos y
+  pruebe las operaciones con valores correctos e incorrectos. Comprueba
+  que, cuando una modificación no se puede realizar, el objeto conserva
+  las dimensiones que tenía antes de invocar el método.</p>
+  <p><strong>2. Gestión segura de cuentas bancarias</strong></p>
+  <p>Una entidad bancaria necesita gestionar cuentas que mantienen el
+  nombre del titular y el saldo disponible. Diseña e implementa una
+  clase <code>CuentaBancaria</code> con estos atributos y las
+  operaciones necesarias para consultar el saldo, ingresar dinero y
+  retirar dinero.</p>
+  <p>El saldo inicial no podrá ser negativo. Los ingresos y las
+  retiradas deberán realizarse por cantidades estrictamente positivas.
+  Además, una retirada solo podrá completarse cuando exista saldo
+  suficiente.</p>
+  <p>Utiliza <code>IllegalArgumentException</code> cuando la cantidad
+  recibida no sea válida e <code>IllegalStateException</code> cuando el
+  estado de la cuenta impida realizar una operación. Los métodos deberán
+  comprobar todas las condiciones antes de modificar el saldo y no
+  deberán dejar el objeto en un estado incoherente.</p>
+  <p>Implementa una clase conductora que cree varias cuentas y pruebe
+  ingresos y retiradas. Incluye casos con cantidades negativas,
+  cantidades iguales a cero y retiradas superiores al saldo disponible.
+  Después de cada intento, muestra el saldo para comprobar que las
+  operaciones rechazadas no han modificado el objeto.</p>
+  <p><strong>3. Control de temperatura</strong></p>
+  <p>Diseña una clase <code>Termometro</code> que almacene una
+  temperatura en grados Celsius. Para este modelo, la temperatura válida
+  estará comprendida entre -50 y 60 grados, ambos incluidos.</p>
+  <p>La clase deberá disponer de un constructor para establecer la
+  temperatura inicial, un método transformador para modificarla y
+  métodos observadores para consultar el valor en Celsius y obtener su
+  equivalente en Fahrenheit. La conversión se realizará mediante la
+  fórmula:</p>
+  <p>[ F = C + 32 ]</p>
+  <p>El constructor y el método transformador deberán comprobar que la
+  temperatura se encuentra dentro del intervalo permitido. En caso
+  contrario, lanzarán una <code>IllegalArgumentException</code> con un
+  mensaje descriptivo. La temperatura almacenada no deberá modificarse
+  si el nuevo valor no es válido.</p>
+  <p>Implementa una clase conductora que pruebe temperaturas situadas en
+  los extremos del intervalo, valores interiores y valores que queden
+  fuera de él. Comprueba también que una conversión de unidades no
+  modifica la temperatura almacenada.</p>
+  <p><strong>4. Reserva de plazas en una sala</strong></p>
+  <p>Una sala de reuniones dispone de una capacidad máxima de 30
+  personas. Diseña una clase <code>ReservaSala</code> que almacene el
+  número de plazas reservadas y permita realizar nuevas reservas y
+  cancelar reservas existentes.</p>
+  <p>El constructor deberá crear una sala sin plazas ocupadas. El método
+  <code>reservar</code> recibirá el número de personas que desean
+  asistir. No se admitirán cantidades iguales o inferiores a cero, ni
+  reservas que superen la capacidad disponible. El método
+  <code>cancelar</code> recibirá el número de plazas que se desean
+  liberar y no permitirá cancelar más plazas de las que se encuentran
+  reservadas.</p>
+  <p>Distingue entre los argumentos no válidos, que deberán provocar una
+  <code>IllegalArgumentException</code>, y las operaciones que no puedan
+  realizarse debido al estado actual de la sala, que deberán provocar
+  una <code>IllegalStateException</code>. En todos los casos, las
+  comprobaciones se realizarán antes de actualizar el número de plazas
+  ocupadas.</p>
+  <p>Implementa una clase conductora que realice varias reservas y
+  cancelaciones. Cada operación se probará dentro de una estructura
+  <code>try-catch</code>, mostrando un mensaje cuando se produzca una
+  excepción. Añade una cláusula <code>finally</code> que muestre un
+  mensaje indicando que el intento de reserva o cancelación ha
+  terminado, tanto si la operación se ha realizado correctamente como si
+  ha provocado una excepción. Comprueba el orden de los mensajes en
+  ambos casos.</p>
+  <p><strong>5. Transferencias y conservación del saldo</strong></p>
+  <p>Amplía la clase <code>CuentaBancaria</code> del problema 2 para
+  incorporar un método <code>transferir</code> que reciba una cuenta
+  destino y una cantidad.</p>
+  <p>El método deberá comprobar que la cuenta destino no sea
+  <code>null</code>, que la cantidad sea positiva y que la cuenta de
+  origen disponga de saldo suficiente. Si alguna condición no se cumple,
+  se lanzará la excepción apropiada y ninguna de las dos cuentas deberá
+  modificar su saldo.</p>
+  <p>Cuando la transferencia pueda realizarse, se actualizarán ambos
+  saldos: se restará la cantidad de la cuenta de origen y se añadirá a
+  la cuenta destino. Antes de realizar la operación, se almacenará en
+  una variable local la suma de los saldos de ambas cuentas. Después de
+  completarla, se utilizará una aserción para comprobar que la suma no
+  ha cambiado. Debido a la representación aproximada de los valores
+  <code>double</code>, se podrá comparar la diferencia con una
+  tolerancia pequeña, por ejemplo <code>0.0001</code>.</p>
+  <p>Implementa una clase conductora que pruebe transferencias correctas
+  y situaciones de error. Ejecuta el programa con las aserciones
+  habilitadas y comprueba qué sucede cuando se introduce deliberadamente
+  un error en la operación de actualización de los saldos.</p>
+  <p><strong>6. Calculadora con tratamiento de excepciones</strong></p>
+  <p>Diseña una clase <code>Calculadora</code> que permita realizar las
+  operaciones de suma, resta, multiplicación y división entre dos
+  números enteros. Cada operación se implementará mediante un método
+  estático que reciba los operandos y devuelva el resultado.</p>
+  <p>El método de división deberá comprobar si el divisor es cero antes
+  de realizar la operación. En ese caso, lanzará explícitamente una
+  <code>ArithmeticException</code> con un mensaje descriptivo. No se
+  deberá devolver un resultado ficticio ni continuar el cálculo como si
+  la operación se hubiera realizado correctamente.</p>
+  <p>Implementa una clase conductora que invoque los distintos métodos y
+  capture la excepción que pueda producirse durante una división.
+  Comprueba que, después de tratar el error, el programa puede continuar
+  realizando otras operaciones.</p>
+  <p><strong>7. Conversión de texto y operación aritmética</strong></p>
+  <p>Amplía la calculadora del problema anterior para que reciba los
+  operandos como cadenas de texto. Antes de efectuar la operación,
+  deberá convertirlos a enteros mediante
+  <code>Integer.parseInt</code>.</p>
+  <p>La conversión puede provocar una <code>NumberFormatException</code>
+  cuando alguna cadena no represente un número entero válido. La
+  división, por su parte, puede provocar una
+  <code>ArithmeticException</code> cuando el segundo operando sea
+  cero.</p>
+  <p>Implementa una clase conductora que pruebe, al menos, los
+  siguientes casos:</p>
+  <ul>
+  <li>Dos cadenas que representen números enteros y permitan realizar la
+  operación.</li>
+  <li>Una cadena que contenga caracteres que no formen un número
+  entero.</li>
+  <li>Una división cuyo divisor sea cero.</li>
+  </ul>
+  <p>Utiliza bloques <code>catch</code> diferentes para informar de los
+  errores de conversión y de los errores aritméticos. A continuación,
+  modifica la solución para utilizar una única cláusula
+  <code>catch</code> con los dos tipos de excepción separados mediante
+  <code>|</code>, siempre que el tratamiento que se realice sea el
+  mismo. Explica qué información se pierde al utilizar un único mensaje
+  genérico y qué información podría conservarse consultando el objeto de
+  excepción.</p>
+  <p><strong>8. Verificación de una operación mediante
+  aserciones</strong></p>
+  <p>Una aplicación realiza el cálculo del precio final de un conjunto
+  de productos. Para simplificar el problema, cada compra estará
+  representada por una clase <code>Compra</code> que almacene el importe
+  inicial y el descuento aplicado.</p>
+  <p>El constructor recibirá el importe inicial y el porcentaje de
+  descuento. Ambos valores deberán ser válidos: el importe no podrá ser
+  negativo y el descuento deberá estar comprendido entre 0 y 100, ambos
+  incluidos. Estas condiciones se comprobarán mediante validaciones
+  ordinarias, no mediante aserciones.</p>
+  <p>Implementa un método que calcule el importe final y otro que
+  aplique el descuento. En la clase conductora, calcula previamente el
+  resultado esperado mediante una expresión independiente de la
+  implementación de la clase. Después de aplicar el descuento, utiliza
+  una aserción para comprobar que el importe almacenado coincide con el
+  resultado esperado, admitiendo una pequeña tolerancia por la
+  representación de los valores <code>double</code>.</p>
+  <p>Prueba distintos importes y porcentajes, incluidos los valores
+  límite. Modifica deliberadamente la fórmula del descuento para
+  introducir un error lógico y comprueba si la aserción permite
+  detectarlo al ejecutar el programa con <code>-ea</code>. Explica por
+  qué la validación de los argumentos debe mantenerse aunque se
+  desactiven las aserciones.</p>
+  <p><strong>9. Diagnóstico de errores en una secuencia de
+  métodos</strong></p>
+  <p>Diseña una clase <code>ProcesadorNumerico</code> con tres métodos
+  estáticos. El primero recibirá una cadena y la convertirá en entero
+  mediante <code>Integer.parseInt</code>. El segundo recibirá el entero
+  obtenido y calculará el cociente de dividir 100 entre ese valor
+  mediante una división entera. El tercero coordinará las operaciones
+  anteriores y mostrará el resultado.</p>
+  <p>Implementa una clase conductora que invoque el método coordinador
+  con diferentes cadenas. Prueba una cadena numérica válida distinta de
+  cero, una cadena que no represente un entero y la cadena
+  <code>"0"</code>.</p>
+  <p>En una primera versión, no captures las excepciones. Ejecuta el
+  programa con cada dato y analiza la información que muestra la JVM
+  cuando se produce una excepción no tratada. En una segunda versión,
+  captura las excepciones en el método coordinador y utiliza
+  <code>printStackTrace()</code> para mostrar la traza. Compara los
+  resultados e identifica qué método y qué instrucción originan cada
+  problema.</p>
+  <p><strong>10. Depuración de una clase con errores de
+  implementación</strong></p>
+  <p>Se proporciona la siguiente implementación de una clase
+  <code>Contador</code>:</p>
+  <pre class="codigo-java">
+  public class Contador {
+      private int valor;
+
+      public Contador(int inicial) {
+          valor = inicial;
+      }
+
+      public void incrementar(int cantidad) {
+          valor += cantidad;
+          if (cantidad <= 0) {
+              System.out.println("Cantidad incorrecta");
+          }
+      }
+
+      public void decrementar(int cantidad) {
+          valor -= cantidad;
+      }
+
+      public int getValor() {
+          return valor;
+      }
+  }
+  </pre>
+  <p>El diseño establece que el valor del contador nunca puede ser
+  negativo y que las operaciones de incremento y decremento solo admiten
+  cantidades estrictamente positivas. El método <code>decrementar</code>
+  tampoco podrá restar una cantidad superior al valor actual.</p>
+  <p>Analiza la implementación e identifica todos los problemas
+  relacionados con la programación defensiva. A continuación, realiza
+  las modificaciones necesarias para que:</p>
+  <ul>
+  <li>El constructor rechace un valor inicial negativo.</li>
+  <li>Los métodos transformadores rechacen cantidades iguales o
+  inferiores a cero.</li>
+  <li>El método <code>decrementar</code> impida que el contador quede
+  con un valor negativo.</li>
+  <li>Las comprobaciones se realicen antes de modificar el
+  atributo.</li>
+  <li>Se utilicen excepciones adecuadas y mensajes descriptivos.</li>
+  <li>Se incorpore una aserción que permita verificar la invariante del
+  contador después de una operación correcta.</li>
+  </ul>
+  <p>Implementa una clase conductora que pruebe operaciones válidas y no
+  válidas. Comprueba que el objeto conserva su estado cuando una
+  operación se rechaza y que la aserción detecta una modificación
+  incorrecta introducida deliberadamente durante las pruebas, por
+  ejemplo, una asignación errónea que deje el valor en negativo.</p>
+  <p><a href="../temas/tema_05.html">Tema 5</a></p>
+
+    <script src="../scripts/script.js"></script>
+  </body>
+</html>
