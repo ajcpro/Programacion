@@ -255,7 +255,7 @@ De este modo, las aserciones actúan como «auditores internos» o puntos de ins
 
 ### Uso de assert
 
-Java proporciona la palabra reservada <span class="palabra">assert</span>> para expresar estas comprobaciones. Su forma más sencilla consiste en escribir la palabra reservada seguida de una expresión lógica:
+Java proporciona la palabra reservada <span class="palabra">assert</span> para expresar estas comprobaciones. Su forma más sencilla consiste en escribir la palabra reservada seguida de una expresión lógica:
 
 <pre class="codigo-java">
 assert condicion;
@@ -405,8 +405,9 @@ if ( ! objeto.metodo(parametros) ) {
 </pre>
 
 Este enfoque tradicional presenta dos inconvenientes graves:
-* 1. Enmarañamiento del código: Obliga a intercalar continuas comprobaciones tras cada invocación a un método, mezclando y oscureciendo la lógica principal del programa con el código de tratamiento de errores.
-* 2. Propagación manual laboriosa: Cuando el error ocurre en un método situado en un nivel profundo de la pila de llamadas, cada subprograma intermedio debe recibir el código de error y volver a retornarlo de forma manual hacia el invocador superior, complicando drásticamente el mantenimiento del software.
+
+1. Enmarañamiento del código: Obliga a intercalar continuas comprobaciones tras cada invocación a un método, mezclando y oscureciendo la lógica principal del programa con el código de tratamiento de errores.
+2. Propagación manual laboriosa: Cuando el error ocurre en un método situado en un nivel profundo de la pila de llamadas, cada subprograma intermedio debe recibir el código de error y volver a retornarlo de forma manual hacia el invocador superior, complicando drásticamente el mantenimiento del software.
 
 En lenguajes modernos, especialemten los que soportan la programación orientada a objetos, el mecanismo habitual para comunicar estas situaciones es el uso de [excepciones](https://es.wikipedia.org/wiki/Manejo_de_excepciones). De forma general, una excepción representa una circunstancia anómala que interrumpe el desarrollo normal de una operación y que puede ser comunicada al código que la invocó para que decida cómo actuar. El objetivo primario de la gestión de excepciones es separar limpiamente la secuencia de ejecución normal de la lógica de recuperación de errores, permitiendo que la aplicación responda a los fallos de forma transparente, controlada y elegante, sin colapsar.
 
@@ -851,7 +852,7 @@ Cuando te enfrentes a un error en el entorno de desarrollo, sigue esta secuencia
 3. Acude a la línea marcada: Ve al número de línea exacto del archivo fuente indicado entre paréntesis (ej. Calculadora.java:3). Ese es el punto concreto donde se ha generado o emitido la excepción.
 4. Examina el estado de las variables: Analiza los valores recibidos por los parámetros y variables involucradas en esa línea para identificar la causa del dato inconsistente.
 
-Durante las pruebas podemos mostrar la información de la traza de pila desde un bloque <span class="palabra">catch<span> mediante el método <span class="metodo">printStackTrace</span>:
+Durante las pruebas podemos mostrar la información de la traza de pila desde un bloque <span class="palabra">catch</span> mediante el método <span class="metodo">printStackTrace</span>:
 
 <pre class="codigo-java">
 try {
