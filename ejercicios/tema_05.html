@@ -32,9 +32,8 @@
   </pre>
   <pre class="codigo-java"> int edad = 20 </pre>
   <pre class="codigo-java"> String nombre = null; System.out.println(nombre.length()); </pre>
-  <li>
-  ♪◙
   </li>
+  <li>
   Explica qué se entiende por programación defensiva y cuáles son sus
   objetivos. ¿Por qué debemos comprobar los argumentos que reciben los
   métodos y los constructores? ¿Qué relación tiene esta práctica con la
@@ -49,12 +48,11 @@
   </li>
   <li>
   Considera el siguiente método:
-  <pre class="codigo-java"> public void retirar(double cantidad) {     saldo -= cantidad;
-
-  if (saldo < 0) {
-      System.out.println("Saldo incorrecto");
-  }
-
+  <pre class="codigo-java">
+  public void retirar(double cantidad) {
+      saldo -= cantidad;
+      if ( saldo < 0 )
+          System.out.println("Saldo incorrecto");
   }
   </pre>
   Identifica los problemas que presenta esta implementación desde el
@@ -168,15 +166,15 @@
           int dividendo = 20;
           int divisor = 0;
 
-      try {
-          int resultado = dividendo / divisor;
-          System.out.println("Resultado: " + resultado);
-      } catch (ArithmeticException e) {
-          System.out.println("No se puede dividir entre cero");
-      }
+         try {
+              int resultado = dividendo / divisor;
+              System.out.println("Resultado: " + resultado);
+          } catch ( ArithmeticException e ) {
+              System.out.println("No se puede dividir entre cero");
+          }
 
-      System.out.println("El programa continúa");
-  }
+          System.out.println("El programa continúa");
+      }
 
   }
   </pre>
@@ -195,10 +193,10 @@
   String texto = "hola";
 
   try {
-  int numero = Integer.parseInt(texto);
-  System.out.println(numero);
-  } catch (NumberFormatException e) {
-  System.out.println("El texto no representa un entero");
+      int numero = Integer.parseInt(texto);
+      System.out.println(numero);
+  } catch ( NumberFormatException e ) {
+      System.out.println("El texto no representa un entero");
   }
   </pre>
   Explica qué sucede durante la ejecución. ¿Qué parte del programa
@@ -239,7 +237,17 @@
   </li>
   <li>
   Considera el siguiente fragmento:
-  <pre class="codigo-java"> try {     int numero = Integer.parseInt("12a");     int resultado = 10 / numero;     System.out.println(resultado); } catch (NumberFormatException e) {     System.out.println("Formato incorrecto"); } catch (ArithmeticException e) {     System.out.println("Error aritmético"); } </pre>
+  <pre class="codigo-java">
+  try {
+      int numero = Integer.parseInt("12a");
+      int resultado = 10 / numero;
+      System.out.println(resultado);
+  } catch ( NumberFormatException e ) {
+      System.out.println("Formato incorrecto");
+  } catch ( ArithmeticException e ) {
+      System.out.println("Error aritmético");
+      }
+  </pre>
   Indica qué bloque <code>catch</code> se ejecuta y por qué. Modifica el
   contenido de la cadena para que se produzca una excepción aritmética
   en lugar de una excepción de formato. Explica por qué cada bloque
@@ -262,11 +270,21 @@
   </li>
   <li>
   Considera el siguiente programa:
-  <pre class="codigo-java"> public class PruebaFinally {     public static void main(String[] args) {         try {             System.out.println("Dentro del try");             int resultado = 10 / 0;             System.out.println(resultado);         } catch (ArithmeticException e) {             System.out.println("Dentro del catch");         } finally {             System.out.println("Dentro del finally");         }
+  <pre class="codigo-java">
+  public class PruebaFinally {
+      public static void main( String[] args ) {
+          try {
+              System.out.println("Dentro del try");
+              int resultado = 10 / 0;
+              System.out.println(resultado);
+          } catch ( ArithmeticException e ) {
+              System.out.println("Dentro del catch");
+          } finally {
+              System.out.println("Dentro del finally");
+          }
 
-      System.out.println("Después de la estructura");
-  }
-
+          System.out.println("Después de la estructura");
+      }
   }
   </pre>
   Realiza una traza e indica el orden de los mensajes que se muestran.
@@ -342,7 +360,13 @@
   </li>
   <li>
   Considera el siguiente fragmento:
-  <pre class="codigo-java"> try {     Persona persona = new Persona("Ana", -4); } catch (IllegalArgumentException e) {     System.out.println(e.getMessage()); } </pre>
+  <pre class="codigo-java">
+  try {
+      Persona persona = new Persona("Ana", -4);
+  } catch ( IllegalArgumentException e ) {
+      System.out.println(e.getMessage());
+  }
+  </pre>
   Supón que el constructor de <code>Persona</code> comprueba que la edad
   no sea negativa y lanza la excepción correspondiente. Explica el
   recorrido de la ejecución y qué información obtiene el bloque
@@ -357,14 +381,22 @@
   <li>
   Compara los siguientes mensajes de error y explica cuál proporciona
   información más útil para localizar el problema:
-  <pre class="codigo-fuente"> "Error" "Cantidad incorrecta" "No se puede retirar 250 euros: el saldo disponible es 100 euros" </pre>
+  <pre class="codigo-fuente">
+  "Error" "Cantidad incorrecta" "No se puede retirar 250 euros: el saldo disponible es 100 euros"
+  </pre>
   Propón un mensaje descriptivo para cada una de estas situaciones: una
   edad negativa, una dimensión de rectángulo igual a cero y un intento
   de retirada superior al saldo disponible.
   </li>
   <li>
   Analiza el siguiente fragmento:
-  <pre class="codigo-java"> try {     cuenta.retirar(cantidad); } catch (IllegalStateException e) { } </pre>
+  <pre class="codigo-java">
+  try {
+      cuenta.retirar(cantidad);
+  } catch ( IllegalStateException e ) {
+
+  }
+  </pre>
   Explica por qué se considera una mala práctica dejar vacío un bloque
   <code>catch</code>. Modifica el código para informar del problema
   mediante un mensaje que incluya la información proporcionada por la
@@ -379,17 +411,20 @@
   </li>
   <li>
   Considera el siguiente programa:
-  <pre class="codigo-java"> public class Calculadora {     public static int dividir(int a, int b) {         return a / b;     }
+  <pre class="codigo-java">
+  public class Calculadora {
+      static int dividir ( int a, int b ) {
+          return a / b;
+      }
 
-  public static void procesar() {
-      int resultado = dividir(20, 0);
-      System.out.println(resultado);
-  }
+      static void procesar ( ) {
+          int resultado = dividir(20, 0);
+          System.out.println(resultado);
+      }
 
-  public static void main(String[] args) {
-      procesar();
-  }
-
+      public static void main ( String[] args ) {
+          procesar();
+      }
   }
   </pre>
   Realiza una traza de las llamadas a los métodos e indica dónde se
