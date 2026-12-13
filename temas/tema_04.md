@@ -2604,7 +2604,7 @@ public class PruebaFactura {
 <div class="navegacion-principal">
 <a href="tema_03.html" class="anterior">Anterior</a> | 
 <a href="../index.html" class="inicio">Inicio</a> | 
-<!--a href="tema_05.html" class="siguiente">Siguiente</a-->
+<a href="tema_05.html" class="siguiente">Siguiente</a>
 </div>
   
 <div class="navegacion-secundaria">
