@@ -15,7 +15,7 @@ Las pruebas deberán incluir tanto operaciones correctas como situaciones que pr
 
 **1. Rectángulos válidos**
 
-Diseña e implementa una clase `Rectangulo` que represente un rectángulo mediante dos atributos privados: base y altura. Ambas dimensiones deberán ser estrictamente positivas.
+Diseña e implementa una clase `Rectangulo` que represente un rectángulo mediante dos atributos: base y altura. Ambas dimensiones deberán ser estrictamente positivas.
 
 La clase dispondrá de un constructor que reciba las dimensiones iniciales y de métodos transformadores para modificar cada una de ellas. También ofrecerá métodos observadores para consultar las dimensiones y calcular la superficie y el perímetro.
 
@@ -115,22 +115,22 @@ Se proporciona la siguiente implementación de una clase `Contador`:
 public class Contador {
     private int valor;
 
-    public Contador(int inicial) {
+    Contador(int inicial) {
         valor = inicial;
     }
 
-    public void incrementar(int cantidad) {
+    void incrementar(int cantidad) {
         valor += cantidad;
         if (cantidad <= 0) {
             System.out.println("Cantidad incorrecta");
         }
     }
 
-    public void decrementar(int cantidad) {
+    void decrementar(int cantidad) {
         valor -= cantidad;
     }
 
-    public int getValor() {
+    int getValor() {
         return valor;
     }
 }

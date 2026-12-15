@@ -199,7 +199,7 @@ La comprobación se realiza antes de asignar los valores a los atributos. Si alg
 El mismo criterio debe aplicarse a los métodos transformadores. Imaginemos una cuenta bancaria que no admite ingresos negativos o iguales a cero:
 
 <pre class="codigo-java">
-public void ingresar ( double cantidad ) {
+void ingresar ( double cantidad ) {
     if ( cantidad <= 0 ) {
         throw new IllegalArgumentException(
             "La cantidad que se ingresa debe ser positiva");
@@ -213,7 +213,7 @@ La cantidad se comprueba antes de modificar el atributo <span class="campo">sald
 También debemos comprobar las condiciones relacionadas con el estado actual de la instancia. Para retirar dinero de una cuenta no basta con que la cantidad sea positiva: además, debe existir saldo suficiente. En este caso, el argumento puede ser válido por sí mismo, pero la operación no puede realizarse debido al estado de la cuenta.
 
 <pre class="codigo-java">
-public void retirar ( double cantidad ) {
+void retirar ( double cantidad ) {
     if ( cantidad <= 0 ) {
         throw new IllegalArgumentException(
             "La cantidad que se retira debe ser positiva");
@@ -299,7 +299,7 @@ El segundo formato permite proporcionar información adicional sobre la condici�
 Veamos un ejemplo sencillo en el que una clase <span class="clase">CuentaBancaria</span> comprueba que el saldo sigue siendo no negativo después de realizar una transferencia:
 
 <pre class="codigo-java">
-public void transferir ( CuentaBancaria destino, double cantidad ) {
+void transferir ( CuentaBancaria destino, double cantidad ) {
     if ( destino == null ) {
         throw new IllegalArgumentException(
             "La cuenta destino no puede ser null");
@@ -373,8 +373,8 @@ Esta instrucción es incorrecta como mecanismo de comprobación, porque modifica
 La forma correcta consiste en realizar primero la operación y comprobar después el resultado o la propiedad que nos interesa:
 
 <pre class="codigo-java">
-contador++;
 assert contador > 0 : "El contador debería ser positivo";
+contador++;
 </pre>
 
 La modificación se realiza siempre, independientemente de la activación de las aserciones. La instrucción <span class="palabra">assert</span> se limita a verificar que el resultado coincide con lo que esperábamos.
@@ -386,7 +386,7 @@ Las comprobaciones y las aserciones permiten anticipar muchos problemas, pero no
 El modelo clásico para informar de que se ha producido un error es la devolución de un diagnóstico. Por ejemplo, el método puede ser implementado como una función booleana que devuelva verdadero solo si la operación se ha realizado con éxito:
 
 <pre class="codigo-java">
-public boolean ingresar ( double cantidad ) {
+boolean ingresar ( double cantidad ) {
     if ( cantidad <= 0 ) {
         return false;
     }
@@ -665,7 +665,7 @@ YieldStatement
 <div class="produccion">
 <div class="produccion-encabezado">ThrowStatement:</div>
 <div class="produccion-alternativas">
-<span class="terminal">throw</span> <span class="terminal">new</span> Expression </span> <span class="terminal">;</span>
+<span class="terminal">throw</span> Expression <span class="terminal">;</span>
 </div>
 </div>
 </div>
@@ -673,7 +673,7 @@ YieldStatement
 Esa <span class="produccion-palabra">Expression</span> tiene que ser una instancia de una excepción que, en la práctica, consiste en instanciar un nuevo objeto del tipo de excepción del que se trate. Veamos de nuevo el método <span class="metodo">retirar</span> de una cuenta bancaria:
 
 <pre class="codigo-java">
-public void retirar ( double cantidad ) {
+void retirar ( double cantidad ) {
     if ( cantidad <= 0 ) {
         throw new IllegalArgumentException(
             "La cantidad que se retira debe ser positiva");
@@ -813,16 +813,16 @@ Consideremos el siguiente ejemplo:
 
 <pre class="codigo-java">
 public class Calculadora {
-    public static int dividir ( int a, int b ) {
+    static int dividir ( int a, int b ) {
         return a / b;
     }
 
-    public static void procesar ( ) {
+    static void procesar ( ) {
         int resultado = dividir(20, 0);
         System.out.println(resultado);
     }
 
-    public static void main ( String[] args ) {
+    static void main ( String[] args ) {
         procesar();
     }
 }
