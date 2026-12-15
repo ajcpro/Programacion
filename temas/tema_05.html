@@ -485,7 +485,7 @@
   Imaginemos una cuenta bancaria que no admite ingresos negativos o
   iguales a cero:</p>
   <pre class="codigo-java">
-  public void ingresar ( double cantidad ) {
+  void ingresar ( double cantidad ) {
       if ( cantidad <= 0 ) {
           throw new IllegalArgumentException(
               "La cantidad que se ingresa debe ser positiva");
@@ -504,7 +504,7 @@
   pero la operación no puede realizarse debido al estado de la
   cuenta.</p>
   <pre class="codigo-java">
-  public void retirar ( double cantidad ) {
+  void retirar ( double cantidad ) {
       if ( cantidad <= 0 ) {
           throw new IllegalArgumentException(
               "La cantidad que se retira debe ser positiva");
@@ -649,7 +649,7 @@
   class="clase">CuentaBancaria</span> comprueba que el saldo sigue
   siendo no negativo después de realizar una transferencia:</p>
   <pre class="codigo-java">
-  public void transferir ( CuentaBancaria destino, double cantidad ) {
+  void transferir ( CuentaBancaria destino, double cantidad ) {
       if ( destino == null ) {
           throw new IllegalArgumentException(
               "La cuenta destino no puede ser null");
@@ -812,8 +812,8 @@
   <p>La forma correcta consiste en realizar primero la operación y
   comprobar después el resultado o la propiedad que nos interesa:</p>
   <pre class="codigo-java">
-  contador++;
   assert contador > 0 : "El contador debería ser positivo";
+  contador++;
   </pre>
   <p>La modificación se realiza siempre, independientemente de la
   activación de las aserciones. La instrucción <span
@@ -831,7 +831,7 @@
   implementado como una función booleana que devuelva verdadero solo si
   la operación se ha realizado con éxito:</p>
   <pre class="codigo-java">
-  public boolean ingresar ( double cantidad ) {
+  boolean ingresar ( double cantidad ) {
       if ( cantidad <= 0 ) {
           return false;
       }
@@ -1289,8 +1289,7 @@
   ThrowStatement:
   </div>
   <div class="produccion-alternativas">
-  <p><span class="terminal">throw</span> <span
-  class="terminal">new</span> Expression </span> <span
+  <p><span class="terminal">throw</span> Expression <span
   class="terminal">;</span></p>
   </div>
   </div>
@@ -1301,7 +1300,7 @@
   Veamos de nuevo el método <span class="metodo">retirar</span> de una
   cuenta bancaria:</p>
   <pre class="codigo-java">
-  public void retirar ( double cantidad ) {
+  void retirar ( double cantidad ) {
       if ( cantidad <= 0 ) {
           throw new IllegalArgumentException(
               "La cantidad que se retira debe ser positiva");
@@ -1609,16 +1608,16 @@
   <p>Consideremos el siguiente ejemplo:</p>
   <pre class="codigo-java">
   public class Calculadora {
-      public static int dividir ( int a, int b ) {
+      static int dividir ( int a, int b ) {
           return a / b;
       }
 
-      public static void procesar ( ) {
+      static void procesar ( ) {
           int resultado = dividir(20, 0);
           System.out.println(resultado);
       }
 
-      public static void main ( String[] args ) {
+      static void main ( String[] args ) {
           procesar();
       }
   }
