@@ -459,8 +459,8 @@
   incumpliera las condiciones de nuestro modelo:</p>
   <pre class="codigo-java">
   public class Rectangulo {
-      private double base;
-      private double altura;
+      double base;
+      double altura;
 
       Rectangulo ( double base, double altura ) {
           if ( base <= 0 || altura <= 0 ) {
@@ -509,7 +509,7 @@
           throw new IllegalArgumentException(
               "La cantidad que se retira debe ser positiva");
       }
-      if (cantidad > saldo) {
+      if ( cantidad > saldo ) {
           throw new IllegalStateException(
               "No hay saldo suficiente para realizar la retirada");
       }
@@ -1556,7 +1556,7 @@
   try {
       cuenta.retirar(cantidad);
       System.out.println("Retirada realizada correctamente");
-  } catch (IllegalStateException e) {
+  } catch ( IllegalStateException e ) {
       System.out.println("No se ha podido realizar la retirada: "
           + e.getMessage());
   }
@@ -1698,8 +1698,8 @@
   <footer class="pie" id="pie">
   <div class="navegacion-principal">
   <p><a href="tema_04.html" class="anterior">Anterior</a> |
-  <a href="../index.html" class="inicio">Inicio</a>
-  <!--a href="tema_06.html" class="siguiente">Siguiente</a--></p>
+  <a href="../index.html" class="inicio">Inicio</a> |
+  <a href="tema_06.html" class="siguiente">Siguiente</a></p>
   </div>
   <div class="navegacion-secundaria">
   <!-- Renderizar solo si existen en el tema -->
