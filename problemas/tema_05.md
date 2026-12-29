@@ -113,7 +113,7 @@ Se proporciona la siguiente implementación de una clase `Contador`:
 
 <pre class="codigo-java">
 public class Contador {
-    private int valor;
+    int valor;
 
     Contador(int inicial) {
         valor = inicial;

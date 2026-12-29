@@ -180,8 +180,8 @@ Supongamos que deseamos implementar una clase <span class="clase">Rectangulo</sp
 
 <pre class="codigo-java">
 public class Rectangulo {
-    private double base;
-    private double altura;
+    double base;
+    double altura;
 
     Rectangulo ( double base, double altura ) {
         if ( base <= 0 || altura <= 0 ) {
@@ -218,7 +218,7 @@ void retirar ( double cantidad ) {
         throw new IllegalArgumentException(
             "La cantidad que se retira debe ser positiva");
     }
-    if (cantidad > saldo) {
+    if ( cantidad > saldo ) {
         throw new IllegalStateException(
             "No hay saldo suficiente para realizar la retirada");
     }
@@ -782,7 +782,7 @@ Por ejemplo:
 try {
     cuenta.retirar(cantidad);
     System.out.println("Retirada realizada correctamente");
-} catch (IllegalStateException e) {
+} catch ( IllegalStateException e ) {
     System.out.println("No se ha podido realizar la retirada: "
         + e.getMessage());
 }
@@ -871,8 +871,8 @@ En definitiva, la traza de la pila constituye una herramienta fundamental para c
 <footer class="pie" id="pie">
 <div class="navegacion-principal">
 <a href="tema_04.html" class="anterior">Anterior</a> | 
-<a href="../index.html" class="inicio">Inicio</a> 
-<!--a href="tema_06.html" class="siguiente">Siguiente</a-->
+<a href="../index.html" class="inicio">Inicio</a> |
+<a href="tema_06.html" class="siguiente">Siguiente</a>
 </div>
   
 <div class="navegacion-secundaria">

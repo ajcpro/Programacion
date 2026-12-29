@@ -17,7 +17,7 @@ css: ["../estilos/estilo.css"]
 </ol>
 </li> <li>Explica qué se entiende por programación defensiva y cuáles son sus objetivos. ¿Por qué debemos comprobar los argumentos que reciben los métodos y los constructores? ¿Qué relación tiene esta práctica con la conservación de un estado válido en los objetos?</li> <li>Una clase `Rectangulo` representa rectángulos cuyas dimensiones deben ser estrictamente positivas. Indica qué comprobaciones deberían realizarse en su constructor y en los métodos que modifican la base y la altura. Explica qué podría suceder si únicamente se comprobasen los valores durante la creación del objeto.</li> <li>Considera el siguiente método:
 <pre class="codigo-java">
-public void retirar(double cantidad) {
+void retirar(double cantidad) {
     saldo -= cantidad;
     if ( saldo < 0 )
         System.out.println("Saldo incorrecto");
@@ -132,23 +132,23 @@ Realiza una traza e indica el orden de los mensajes que se muestran. Explica qu�
 <li>Considera la siguiente clase:
 <pre class="codigo-java">
 public class CuentaBancaria {
-    private double saldo;
+    double saldo;
 
-public CuentaBancaria(double saldoInicial) {
-    saldo = saldoInicial;
-}
+    CuentaBancaria(double saldoInicial) {
+        saldo = saldoInicial;
+    }
 
-public void ingresar(double cantidad) {
-    saldo += cantidad;
-}
+    void ingresar(double cantidad) {
+        saldo += cantidad;
+    }
 
-public void retirar(double cantidad) {
-    saldo -= cantidad;
-}
+    void retirar(double cantidad) {
+        saldo -= cantidad;
+    }
 
-public double getSaldo() {
-    return saldo;
-}
+    double getSaldo() {
+        return saldo;
+    }
 
 }
 </pre>
@@ -161,7 +161,7 @@ try {
     System.out.println(e.getMessage());
 }
 </pre>
-Supón que el constructor de `Persona` comprueba que la edad no sea negativa y lanza la excepción correspondiente. Explica el recorrido de la ejecución y qué información obtiene el bloque `catch` mediante el método `getMessage()`.</li> <li>Explica para qué sirven los métodos `getMessage()`, `toString()` y `printStackTrace()` de un objeto de excepción. ¿Qué información proporciona cada uno? ¿En qué situaciones utilizarías cada método?</li> <li>Compara los siguientes mensajes de error y explica cuál proporciona información más útil para localizar el problema:
+Supón que el constructor de `Persona` comprueba que la edad no sea negativa y lanza la excepción correspondiente. Explica el recorrido de la ejecución y qué información obtiene el bloque `catch` mediante el método `getMessage()`.</li> <li>Explica para qué sirven los métodos `getMessage()`, y `printStackTrace()` de un objeto de excepción. ¿Qué información proporciona cada uno? ¿En qué situaciones utilizarías cada método?</li> <li>Compara los siguientes mensajes de error y explica cuál proporciona información más útil para localizar el problema:
 <pre class="codigo-fuente">
 "Error" "Cantidad incorrecta" "No se puede retirar 250 euros: el saldo disponible es 100 euros"
 </pre>
